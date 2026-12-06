@@ -1,0 +1,12 @@
+# Rust / Tauri build artifacts
+src-tauri/target/
+src-tauri/gen/
+src-tauri/permissions/
+
+# Node / frontend artifacts (not used at runtime)
+node_modules/
+dist/.vite/
+
+# OS junk
+Thumbs.db
+.DS_Store
