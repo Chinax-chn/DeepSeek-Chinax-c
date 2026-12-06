@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "DeepSeek",
+  "version": "1.0.0",
+  "identifier": "com.chinaxc.deepseek",
+  "build": {
+    "beforeBuildCommand": "",
+    "beforeDevCommand": "",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": null
+    },
+    "withGlobalTauri": false
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Chinax-c",
+    "copyright": "Copyright (c) Chinax-c",
+    "shortDescription": "DeepSeek desktop client",
+    "longDescription": "DeepSeek desktop client published by Chinax-c",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"]
+  }
+}
