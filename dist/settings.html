@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>设置</title>
+    <style>
+      :root {
+        --ink: #1f2024;
+        --muted: #8a8d95;
+        --line: #ececf0;
+        --accent: #d92b4b;
+        --bg: #ffffff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 22px 26px 26px;
+        background: var(--bg);
+        color: var(--ink);
+        font: 14px/1.6 "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      h1 {
+        margin: 0 0 18px;
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+      }
+      h2 {
+        margin: 0 0 10px;
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      section { padding: 10px 0 6px; border-bottom: 1px solid var(--line); }
+      section:last-of-type { border-bottom: 0; }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 0;
+        cursor: pointer;
+      }
+      .row input[type="radio"], .row input[type="checkbox"] {
+        appearance: none;
+        width: 16px; height: 16px;
+        margin: 0;
+        border: 1.6px solid #c9cbd2;
+        border-radius: 50%;
+        flex: none;
+        position: relative;
+        cursor: pointer;
+      }
+      .row input[type="checkbox"] { border-radius: 3px; }
+      .row input[type="radio"]:checked { border-color: var(--accent); }
+      .row input[type="radio"]:checked::after {
+        content: "";
+        position: absolute;
+        inset: 3.2px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      .row input[type="checkbox"]:checked { border-color: var(--accent); background: var(--accent); }
+      .row input[type="checkbox"]:checked::after {
+        content: "";
+        position: absolute;
+        left: 4.4px; top: 1.4px;
+        width: 4px; height: 8px;
+        border: solid #fff;
+        border-width: 0 1.8px 1.8px 0;
+        transform: rotate(42deg);
+      }
+      .choices { display: flex; gap: 42px; }
+      .addr { display: flex; gap: 8px; margin: 4px 0 10px; }
+      .addr input[type="url"] {
+        flex: 1;
+        min-width: 0;
+        padding: 7px 10px;
+        border: 1px solid #dcdde3;
+        border-radius: 7px;
+        font: inherit;
+        font-size: 13px;
+        color: var(--ink);
+        -webkit-user-select: text;
+        user-select: text;
+      }
+      .addr input[type="url"]:focus { outline: 2px solid rgba(217, 43, 75, 0.18); border-color: var(--accent); }
+      button {
+        font: inherit;
+        font-size: 13px;
+        padding: 7px 15px;
+        border-radius: 7px;
+        border: 1px solid #dcdde3;
+        background: #fff;
+        color: var(--ink);
+        cursor: pointer;
+        flex: none;
+      }
+      button:hover { border-color: #b9bbc4; }
+      button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+        min-width: 104px;
+      }
+      button.primary:hover { background: #c32441; }
+      .hint { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+      .foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-top: 18px;
+      }
+      .status { font-size: 12.5px; color: var(--muted); min-height: 18px; }
+      .status.ok { color: #1b8a4b; }
+      .status.err { color: var(--accent); }
+      .tag {
+        display: inline-block;
+        margin: 0 6px 6px 0;
+        padding: 3px 9px;
+        font-size: 12px;
+        color: #55585f;
+        background: #f5f5f7;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        cursor: pointer;
+      }
+      .tag:hover { border-color: #c9cbd2; color: var(--ink); }
+    </style>
+  </head>
+  <body>
+    <h1>基本设置</h1>
+
+    <section>
+      <h2>首页地址</h2>
+      <div class="addr">
+        <input id="url" type="url" spellcheck="false" placeholder="https://chat.deepseek.com/" />
+        <button id="probe">检测可用地址</button>
+      </div>
+      <div id="tags"></div>
+      <p class="hint">官网换地址时改这里即可，程序不再依赖固化的网址。</p>
+    </section>
+
+    <section>
+      <h2>自启动设置</h2>
+      <label class="row"><input id="autostart" type="checkbox" />开机自动启动</label>
+    </section>
+
+    <section>
+      <h2>最小化设置</h2>
+      <div class="choices">
+        <label class="row"><input type="radio" name="min" value="taskbar" />显示在任务栏</label>
+        <label class="row"><input type="radio" name="min" value="tray" />显示在托盘</label>
+      </div>
+    </section>
+
+    <section>
+      <h2>关闭设置</h2>
+      <div class="choices">
+        <label class="row"><input type="radio" name="close" value="tray" />最小化到托盘</label>
+        <label class="row"><input type="radio" name="close" value="exit" />退出应用</label>
+      </div>
+    </section>
+
+    <div class="foot">
+      <span id="status" class="status"></span>
+      <button id="save" class="primary">保存设置</button>
+    </div>
+
+    <script>
+      const invoke = (cmd, args) => window.__TAURI_INTERNALS__.invoke(cmd, args || {});
+      const $ = (id) => document.getElementById(id);
+      const status = $("status");
+
+      function say(text, kind) {
+        status.textContent = text || "";
+        status.className = "status" + (kind ? " " + kind : "");
+      }
+
+      function pick(name) {
+        const el = document.querySelector('input[name="' + name + '"]:checked');
+        return el ? el.value : null;
+      }
+
+      function setPick(name, value) {
+        const el = document.querySelector('input[name="' + name + '"][value="' + value + '"]');
+        if (el) el.checked = true;
+      }
+
+      let loaded = null;
+
+      async function load() {
+        try {
+          const s = await invoke("get_settings");
+          loaded = s;
+          $("url").value = s.home_url;
+          $("autostart").checked = !!s.autostart;
+          setPick("min", s.minimize_to_tray ? "tray" : "taskbar");
+          setPick("close", s.close_to_tray ? "tray" : "exit");
+          $("tags").innerHTML = "";
+          (s.candidates || []).forEach((c) => {
+            const tag = document.createElement("span");
+            tag.className = "tag";
+            tag.textContent = c;
+            tag.title = "点击填入这个地址";
+            tag.onclick = () => { $("url").value = c; };
+            $("tags").appendChild(tag);
+          });
+        } catch (e) {
+          say("读取设置失败：" + e, "err");
+        }
+      }
+
+      $("save").onclick = async () => {
+        const payload = {
+          homeUrl: $("url").value,
+          minimizeToTray: pick("min") === "tray",
+          closeToTray: pick("close") === "tray",
+          autostart: $("autostart").checked,
+        };
+        try {
+          const url = await invoke("save_settings", payload);
+          $("url").value = url;
+          const changed = loaded && url !== loaded.home_url;
+          say("已保存" + (changed ? "，主窗口已切换到新地址" : ""), "ok");
+          loaded = { ...loaded, home_url: url };
+        } catch (e) {
+          say(String(e), "err");
+        }
+      };
+
+      $("probe").onclick = async () => {
+        say("正在检测…");
+        try {
+          const moved = await invoke("recheck_address");
+          if (moved) {
+            $("url").value = moved;
+            say("当前地址不可用，已切到 " + moved, "ok");
+          } else {
+            say("当前地址可正常访问", "ok");
+          }
+        } catch (e) {
+          say(String(e), "err");
+        }
+      };
+
+      load();
+    </script>
+  </body>
+</html>
